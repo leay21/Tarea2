@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.makeramen.roundedimageview.RoundedImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/imageViewGaleria"
+    android:layout_width="300dp"
+    android:layout_height="450dp"
+    android:layout_margin="8dp"
+    android:scaleType="centerCrop"
+    android:transitionName="shared_image"
+    android:contentDescription="Imagen de la galería"
+    app:riv_corner_radius="16dp" />
