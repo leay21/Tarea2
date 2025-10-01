@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:id="@+id/fragment_detalle_personaje"
-    android:background="#212121"
     tools:context=".DetallePersonajeActivity">
 
     <ScrollView
@@ -31,27 +30,31 @@
                 tools:src="@drawable/jotaro"
                 android:contentDescription="Imagen del personaje" />
 
+            <!-- TEXTO DINÁMICO: Nombre del Personaje -->
             <TextView
                 android:id="@+id/nombrePersonajeDetalle"
                 android:layout_width="400dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/fedora"
-                android:textColor="#FFFFFF"
+                android:textColor="?android:attr/textColorPrimary"
                 android:textSize="28sp"
                 android:textStyle="bold"
                 android:gravity="center"
                 tools:text="Jotaro Kujo" />
 
+            <!-- TEXTO DINÁMICO: Biografía -->
             <TextView
                 android:id="@+id/biografiaPersonaje"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="16dp"
-                android:textColor="#FFFFFF"
+                android:textColor="?android:attr/textColorPrimary"
                 android:textSize="16sp"
-                tools:text="Jotaro Kujo es un estudiante de secundaria japonés, protagonista de Stardust Crusaders. Es un hombre de pocas palabras pero con un gran sentido de la justicia." />
+                tools:text="Jotaro Kujo es un estudiante de secundaria japonés..." />
+
+            <!-- TEXTO DINÁMICO: Título Galería -->
             <TextView
                 android:id="@+id/textViewGaleria"
                 android:layout_width="match_parent"
@@ -59,7 +62,7 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/fedora"
                 android:text="Galería"
-                android:textColor="#FFFFFF"
+                android:textColor="?android:attr/textColorPrimary"
                 android:gravity="center"
                 android:textSize="22sp" />
 
@@ -71,13 +74,14 @@
                 android:clipToPadding="false"
                 android:paddingHorizontal="16dp" />
 
+            <!-- TEXTO DINÁMICO: Título Su Stand -->
             <TextView
                 android:layout_width="150dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
                 android:fontFamily="@font/fedora"
                 android:text="Su Stand"
-                android:textColor="#FFFFFF"
+                android:textColor="?android:attr/textColorPrimary"
                 android:gravity="center"
                 android:textSize="22sp" />
 
@@ -92,13 +96,14 @@
                 tools:src="@drawable/star_platinum"
                 android:contentDescription="Imagen del Stand" />
 
+            <!-- TEXTO DINÁMICO: Nombre del Stand -->
             <TextView
                 android:id="@+id/nombreStand"
                 android:layout_width="300dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/fedora"
-                android:textColor="#FFFFFF"
+                android:textColor="?android:attr/textColorPrimary"
                 android:textSize="18sp"
                 android:textStyle="italic"
                 android:gravity="center"

@@ -4,8 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:id="@+id/fragmentListaPersonajes"
     android:background="@drawable/fondo"
     tools:context=".ListaPersonajesFragment">
+
+    <!-- ... ImageView y TextView subtitulo (SIN CAMBIOS) ... -->
+
     <ImageView
         android:id="@+id/logoJojos"
         android:layout_width="300dp"
@@ -26,7 +30,7 @@
         android:layout_marginEnd="32dp"
         android:gravity="center"
         android:text="Conoce más acerca de los protagonistas de esta maravillosa historia"
-        android:textColor="#FFFFFF"
+        android:textColor="?android:attr/textColorPrimary"
         android:textSize="18sp"
         android:fontFamily="@font/fedora"
         android:letterSpacing="0"
@@ -34,6 +38,17 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/logoJojos" />
+
+    <Switch
+        android:id="@+id/themeSwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Modo Oscuro"
+        android:textColor="?android:attr/textColorPrimary"
+        app:layout_constraintTop_toBottomOf="@id/subtitulo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewPersonajes"
@@ -43,7 +58,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/subtitulo"
+        app:layout_constraintTop_toBottomOf="@id/themeSwitch"
         tools:listitem="@layout/item_personaje" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -27,6 +27,31 @@ class ListaPersonajesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // --- LÓGICA DE DETECCIÓN Y APLICACIÓN DE FONDO PRINCIPAL ---
+        val isDark = ThemePreference.isDarkModeEnabled(requireContext())
+
+        // Carga el fondo temático principal basado en la preferencia
+        val fondoPrincipalName = if (isDark) "fondo" else "fondo_light"
+
+        val fondoPrincipalId = resources.getIdentifier(
+            fondoPrincipalName,
+            "drawable",
+            requireContext().packageName
+        )
+        if (fondoPrincipalId != 0) {
+            binding.fragmentListaPersonajes.setBackgroundResource(fondoPrincipalId)
+        }
+
+        // --- LÓGICA DE TEMAS Y SWITCH---
+        binding.themeSwitch.isChecked = isDark
+        binding.themeSwitch.setOnCheckedChangeListener { _, isChecked ->
+            // 1. Guardar la nueva preferencia de tema
+            ThemePreference.setDarkModeEnabled(requireContext(), isChecked)
+            // 2. Recrear la Activity para aplicar el nuevo tema inmediatamente
+            requireActivity().recreate()
+        }
+        // ------------------------------------------
+
         // Prepara los datos de tus personajes
         val personajes = listOf(
             Personaje(
@@ -114,7 +139,13 @@ class ListaPersonajesFragment : Fragment() {
                 Stand(
                     "Star Platinum",
                     R.drawable.star_platinum,
-                    "",
+                    "Jotaro describió a Star Platinum como un ser muy violento. Suele ser silencioso, excepto cuando lanza golpes, gritando \"ORA ORA ORA\" en voz alta, bastante rápido y repetidamente. Con una cara relativamente humana, ha demostrado tener expresiones tales como fruncir el ceño y sonreír.\n" +
+                            "\n" +
+                            "Star Platinum demuestra un tipo de interés en la auto-conservación, como se ve cuando detiene una bala que Jotaro dispara experimentalmente en su propia cabeza, protege a un Jotaro incapacitado de los ataques de DIO durante los efectos de su The World, y lo revive de cerca de la muerte directamente hacia latir su corazón (Sin embargo, considerando el papel pionero de Star Platinum en la serie, esta capacidad puede hablar principalmente de cualidades metafísicas o subconscientes genéricas para los usuarios de Stand).\n" +
+                            "\n" +
+                            "En el manga original, Star Platinum desde el principio se ve con una sonrisa amplia y desconcertante. Más tarde, Star Platinum gana el rostro estoico de Jotaro, cualquier sonrisa futura va a advertir a la persona que se dirige a un gran dolor inminente.\n" +
+                            "\n" +
+                            "Star Platinum lleva el nombre de la carta del Tarot La Estrella, que simboliza el optimismo, el discernimiento y la esperanza.",
                     mapOf("poder" to 5, "velocidad" to 5, "rango" to 3, "durabilidad" to 5, "precision" to 5, "potencial" to 5),
                     listOf("Super fuerza", "Super velocidad", "Auto-conservación", "Precisión", "Visión mejorada", "Star Finger", "Detener el tiempo")
                 ),
@@ -250,36 +281,9 @@ class ListaPersonajesFragment : Fragment() {
         }
         binding.recyclerViewPersonajes.adapter = adapter
         recyclerView.adapter = adapter
-        //recyclerView.layoutManager = LinearLayoutManager(context) //Lista en vertical
         recyclerView.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false) // Lista en horizontal
-        /*
-        //Funcion para el efecto de zoom de lista vertical
-        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(recyclerView, dx, dy)
 
-                // Centro del RecyclerView
-                val recyclerViewCenter = recyclerView.height / 2
-
-                // Iterar sobre los ítems visibles
-                for (i in 0 until recyclerView.childCount) {
-                    val child = recyclerView.getChildAt(i)
-                    val childCenter = (child.top + child.bottom) / 2
-
-                    val distance = Math.abs(childCenter - recyclerViewCenter)
-                    val maxDistance = recyclerView.height / 2
-
-                    // Calcular el factor de escala basado en la distancia al centro
-                    val scale = Math.max(0.1f, 1 - (distance.toFloat() / maxDistance * .5f))
-
-                    // Aplicar el factor de escala al ítem
-                    child.scaleX = scale
-                    child.scaleY = scale
-                }
-            }
-        })
-         */
-        //Efecto de zoom para lista horizontal
+        // Efecto de zoom para lista horizontal
         recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
@@ -312,3 +316,4 @@ class ListaPersonajesFragment : Fragment() {
         _binding = null
     }
 }
+

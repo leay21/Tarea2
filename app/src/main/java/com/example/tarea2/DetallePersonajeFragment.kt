@@ -10,10 +10,7 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.core.text.HtmlCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.tarea2.Personaje
-import com.example.tarea2.R
 import com.example.tarea2.databinding.FragmentDetallePersonajeBinding
-import com.example.tarea2.DetalleStandActivity
 
 class DetallePersonajeFragment : Fragment() {
 
@@ -40,43 +37,60 @@ class DetallePersonajeFragment : Fragment() {
         }
 
         personaje?.let {
-            // Lógica para establecer el fondo único del Fragmento
-            val fondoUnicoId = when (it.nombre) {
-                "Jonathan Joestar" -> R.drawable.jonathan_joestar_background
-                "Joseph Joestar" -> R.drawable.joseph_joestar_background
-                "Jotaro Kujo" -> R.drawable.jotaro_kujo_background
-                "Josuke Higashikata" -> R.drawable.josuke_higashikata_background
-                "Giorno Giovanna" -> R.drawable.giorno_giovanna_background
-                "Jolyne Kujo" -> R.drawable.jolyne_kujo_background
-                else -> R.drawable.fondo // Elige un fondo predeterminado
+            // --- LÓGICA DE FONDO DINÁMICO ---
+            val isDark = ThemePreference.isDarkModeEnabled(requireContext())
+
+            // 1. Construir el nombre base del fondo
+            val baseName = it.nombre.replace(" ", "_").lowercase() + "_background"
+
+            // 2. Añadir el sufijo '_dark' si el modo oscuro está activo
+            val nombreFondoFinal = if (isDark) baseName + "_dark" else baseName
+
+            // 3. Buscar el ID del recurso
+            val fondoUnicoId = resources.getIdentifier(
+                nombreFondoFinal,
+                "drawable",
+                requireContext().packageName
+            )
+
+            // 4. Aplicar el fondo o usar un color de reserva
+            if (fondoUnicoId != 0) {
+                binding.fragmentDetallePersonaje.setBackgroundResource(fondoUnicoId)
+            } else {
+                // Reserva: usa el color de fondo del tema cargado en la Activity
+                binding.fragmentDetallePersonaje.setBackgroundColor(
+                    if (isDark) resources.getColor(R.color.background_dark) else resources.getColor(R.color.background_light)
+                )
             }
-            binding.fragmentDetallePersonaje.setBackgroundResource(fondoUnicoId)
+            // ------------------------------------------
 
             // Rellenar las vistas con los datos del personaje
             binding.nombrePersonajeDetalle.text = it.nombre
             binding.imagenPersonajeDetalle.setImageResource(it.imagenResId)
-            binding.biografiaPersonaje.text = it.biografia
+
+            // Justificar la biografía con HTML
+            val biografiaHtml = "<p align=\"justify\">${it.biografia}</p>"
+            binding.biografiaPersonaje.text = HtmlCompat.fromHtml(biografiaHtml, HtmlCompat.FROM_HTML_MODE_LEGACY)
+
+            // Rellenar las vistas del Stand y configurar el clic
             binding.nombreStand.text = it.stand.nombre
             binding.imagenStandDetalle.setImageResource(it.stand.imagenResId)
             binding.imagenStandDetalle.setOnClickListener {
                 val intent = Intent(context, DetalleStandActivity::class.java)
-                // Pasa el objeto 'stand' completo
                 intent.putExtra("stand", personaje.stand)
                 startActivity(intent)
             }
 
+            // Configurar el RecyclerView para la galería de fotos
             val adapterGaleria = GaleriaAdapter(it.galeriaFotos) { fotoResId, sharedView ->
                 val intent = Intent(context, ImagenAmpliadaActivity::class.java)
                 intent.putExtra("imagen_ampliada", fotoResId)
 
-                // Opciones para la transición
                 val options = ActivityOptionsCompat.makeSceneTransitionAnimation(
                     requireActivity(),
                     sharedView,
-                    sharedView.transitionName // Usa el nombre de la transición
+                    sharedView.transitionName
                 )
-
-                // Iniciar la actividad con la transición
                 startActivity(intent, options.toBundle())
             }
             binding.recyclerViewGaleria.adapter = adapterGaleria

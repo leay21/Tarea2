@@ -10,6 +10,8 @@ class DetalleStandActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetalleStandBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // APLICAR TEMA: Carga la preferencia guardada antes de crear la Activity
+        ThemePreference.applyTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityDetalleStandBinding.inflate(layoutInflater)
         setContentView(binding.root)

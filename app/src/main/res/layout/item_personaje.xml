@@ -28,7 +28,7 @@
             android:layout_margin="16dp"
             android:text="Nombre del Personaje"
             android:fontFamily="@font/fedora"
-            android:textColor="#FFFFFF"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="20sp"
             android:gravity="center"
             android:textStyle="bold" />

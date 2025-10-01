@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- Colores Base -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="jojo_primary">#FFB6C1</color>
+    <color name="star_platinum_color">#2AB1C4</color>
+    <color name="hermit_purple_color">#56DB8A</color>
+    <color name="crazy_diamond_color">#FFC107</color>
+    <color name="golden_experience_color">#D85756</color>
+    <color name="stone_free_color">#5A71D9</color>
+    <color name="hamon_color">#9C27B0</color>
+
+    <!-- TEMA OSCURO -->
+    <color name="background_dark">#121212</color>
+    <color name="surface_dark">#1E1E1E</color>
+    <color name="text_primary_dark">#FFFFFF</color>
+
+    <!-- TEMA CLARO -->
+    <color name="background_light">#F5F5F5</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="text_primary_light">#000000</color>
 </resources>
